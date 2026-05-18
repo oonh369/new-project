@@ -50,7 +50,7 @@ export default function ChatBot() {
     return kazakhChars.test(text) ? 'kz' : 'ru';
   };
 
-  const generateBotResponse = (userMessage: string): string => {
+  const generateBotResponse = (userMessage: string)  => {
     const language = detectLanguage(userMessage);
     const message = userMessage.toLowerCase();
     
@@ -74,10 +74,10 @@ export default function ChatBot() {
         step1: (name: string) => `${name} танымен таныстықым қуанышты! Арман Сыдыбайдың Wildberries серіктестік бағдарламасын ұсынамын. Біз жоғары маржалы ашық нарықтарды табамыз және процесті толық ұйымдастырамыз. Қай қалада тұрсың?`,
         step2: (city: string) => `${city} — тамаша қала! Бізде сол жерде серіктестер бар. Маркетплейстермен жұмыс тәжірибенің бар ма?`,
         step3: (experience: string) => experience.includes('иә') || experience.includes('бар')
-          ? 'Жақсы! Тәжірибе әлдеқайда пайдалы болады. Менеджермен байланысу үшін WhatsApp нөміріңді жібер.',
+          ? 'Жақсы! Тәжірибе әлдеқайда пайдалы болады. Менеджермен байланысу үшін WhatsApp нөміріңді жібер.'
           : 'Мәселе жоқ! Біз нөлден бағыттаймыз. Менеджермен байланысу үшін WhatsApp нөміріңді жібер.',
         step4: (whatsapp: string) => 'Керемет! Менеджер қашан жазуын немесе қоңырау соғуын қалайсың? Таңертең, күндіз немесе кеште?',
-        step5: (time: string) => `Келісім! Арман ${time} сенмен байланасады. Кепілдік салымы 100 000 теңге толығымен алғашқы тауарға жұмсалады. Кездескенше!`,
+        step5: (time: string) => 'Келісім! Арман' + time + 'сенімен байланысады. Кепілдік салымы 100 000 тг толығымен алғашқы тауарға жұмсалады. Кездескенше!',
         default: 'Не қызықтыратынын айтып бер?'
       }
     };
@@ -109,6 +109,8 @@ export default function ChatBot() {
       default:
         return langResponses.default;
     }
+    // unreachable, making type checker happy
+    return '';
   };
 
   const handleSendMessage = () => {
